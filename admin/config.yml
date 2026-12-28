@@ -3,6 +3,11 @@ backend:
   name: github
   repo: alexjr112009-art/open-knowledge
   branch: main
+  # GitHub sign-in runs on this site (netlify/functions/cms-auth.mts).
+  # Update base_url, and the GitHub OAuth app's callback URL, if the site's address changes.
+  base_url: https://open-knowledge.netlify.app
+  auth_endpoint: api/cms/auth
+  auth_scope: public_repo
 
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
