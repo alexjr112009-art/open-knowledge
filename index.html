@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Open Knowledge helps everyone explore ideas, understand current events, and learn something new.">
+<title>Open Knowledge — Discover More. Understand More.</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#172438;--text:#f4f7fb;--muted:#a9b8ca;--accent:#80b7ff;--line:#29384d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+header{border-bottom:1px solid var(--line);background:rgba(11,18,32,.96);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;letter-spacing:.04em;text-decoration:none;font-size:1.1rem}.brand span{color:var(--accent)}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-size:.94rem}nav a:hover,nav a:focus{color:var(--text)}
+.hero{padding:78px 0 64px;background:radial-gradient(ellipse at 80% 15%,#1b3a60 0,transparent 38%),linear-gradient(135deg,#0b1220,#101d30)}
+.eyebrow,.tag{color:var(--accent);font-weight:750;letter-spacing:.12em;text-transform:uppercase;font-size:.76rem}
+h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.04;letter-spacing:-.045em;max-width:800px;margin:18px 0}
+.hero p{color:var(--muted);max-width:660px;font-size:1.15rem}
+.button{display:inline-block;margin-top:18px;padding:12px 19px;border-radius:9px;background:var(--accent);color:#071321;font-weight:750;text-decoration:none;border:0;cursor:pointer}
+section{padding:54px 0}.section-head{margin-bottom:22px}h2{font-size:clamp(1.7rem,4vw,2.3rem);margin:0;letter-spacing:-.025em}.section-head p,.muted{color:var(--muted);margin:6px 0 0}
+.search-row{display:flex;gap:10px;margin:20px 0 14px}.search-row input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:13px 14px;color:var(--text);font:inherit}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 24px}.filter{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--muted);cursor:pointer}.filter[aria-pressed=true]{background:var(--accent);color:#071321;border-color:var(--accent);font-weight:750}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:21px;display:flex;flex-direction:column;min-height:210px}
+.card h3{margin:10px 0 7px;font-size:1.18rem}.card p{color:var(--muted);margin:0 0 16px}.card button{align-self:flex-start;margin-top:auto;background:transparent;color:var(--accent);border:0;padding:0;font:inherit;font-weight:700;cursor:pointer}
+.note{border-left:3px solid var(--accent);background:var(--panel2);padding:16px 19px;border-radius:0 10px 10px 0;color:var(--muted)}
+.reader{display:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,36px);margin-top:26px}.reader.open{display:block}.reader h2{margin:8px 0 10px}.reader p{color:#d4deea;max-width:760px}.reader .meta{color:var(--muted);font-size:.88rem}.back{background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text);cursor:pointer}
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}.about-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.9rem}
+.empty{color:var(--muted);padding:20px 0}
+@media(max-width:760px){.nav{align-items:flex-start;flex-direction:column;padding:16px 0}nav{gap:13px}.hero{padding:58px 0 48px}.grid{grid-template-columns:1fr}.about{grid-template-columns:1fr}.search-row{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#" aria-label="Open Knowledge home">OPEN <span>KNOWLEDGE</span></a>
+<nav aria-label="Main navigation"><a href="#explore">Explore</a><a href="#articles">Articles</a><a href="#about">About</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">Information · Education · Discovery</div>
+<h1>Discover more.<br>Understand more.</h1>
+<p>A place to explore useful information, make sense of important topics, and stay curious about the world around you.</p>
+<a class="button" href="#explore">Start exploring</a>
+</div></section>
+
+<section id="explore"><div class="wrap">
+<div class="section-head"><h2>Explore topics</h2><p>Choose a subject to find articles and explanations.</p></div>
+<div class="grid" id="topicGrid">
+<article class="card"><div class="tag">World & society</div><h3>World and current events</h3><p>Background and context to help readers understand what's happening.</p><button data-topic="World & Society">Explore topic →</button></article>
+<article class="card"><div class="tag">Science</div><h3>Science and technology</h3><p>Research, digital trends, inventions, and ideas shaping tomorrow.</p><button data-topic="Science & Technology">Explore topic →</button></article>
+<article class="card"><div class="tag">Learning</div><h3>Education and knowledge</h3><p>Helpful concepts, history, and lifelong learning.</p><button data-topic="Education">Explore topic →</button></article>
+<article class="card"><div class="tag">Planet</div><h3>Nature and environment</h3><p>Ecosystems, climate, conservation, and the natural world.</p><button data-topic="Nature & Environment">Explore topic →</button></article>
+<article class="card"><div class="tag">Everyday life</div><h3>People and culture</h3><p>Communities, traditions, arts, and stories that connect us.</p><button data-topic="People & Culture">Explore topic →</button></article>
+<article class="card"><div class="tag">Practical guides</div><h3>Everyday knowledge</h3><p>Useful explanations and straightforward answers to common questions.</p><button data-topic="Everyday Knowledge">Explore topic →</button></article>
+</div>
+</div></section>
+
+<section id="articles"><div class="wrap">
+<div class="section-head"><h2>Find something to learn</h2><p>Search the sample articles or filter by topic.</p></div>
+<div class="search-row"><input id="searchInput" type="search" placeholder="Search articles, for example: critical thinking" aria-label="Search articles"></div>
+<div class="filters" id="filters" aria-label="Filter articles">
+<button class="filter" data-filter="All" aria-pressed="true">All</button>
+<button class="filter" data-filter="World & Society" aria-pressed="false">World & Society</button>
+<button class="filter" data-filter="Science & Technology" aria-pressed="false">Science & Technology</button>
+<button class="filter" data-filter="Education" aria-pressed="false">Education</button>
+<button class="filter" data-filter="Nature & Environment" aria-pressed="false">Nature & Environment</button>
+<button class="filter" data-filter="People & Culture" aria-pressed="false">People & Culture</button>
+<button class="filter" data-filter="Everyday Knowledge" aria-pressed="false">Everyday Knowledge</button>
+</div>
+<div class="grid" id="articleGrid" aria-live="polite"></div>
+<div class="reader" id="reader" tabindex="-1">
+<button class="back" id="backButton">← Back to articles</button>
+<div class="tag" id="readerCategory"></div><h2 id="readerTitle"></h2>
+<div class="meta" id="readerMeta"></div><div id="readerBody"></div>
+<div class="note"><strong>Editorial note:</strong> This is an introductory learning article. For time-sensitive topics, check current, primary sources and include publication dates before sharing.</div>
+</div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+<div><h2>Knowledge should be open to everyone.</h2><p class="muted">Open Knowledge is a place for learning and understanding. Our aim is to explain topics clearly, identify reliable sources, and distinguish verified facts from opinion.</p></div>
+<div class="about-card"><div class="tag">Our approach</div><h3>Clear. Curious. Responsible.</h3><p class="muted">We aim to show where information comes from, when it was published, and what is known or still uncertain.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Open Knowledge · Built to help everyone keep learning.</div></footer>
+<script>
+const articles = [
+ {id:1,category:"Everyday Knowledge",title:"How to evaluate information online",summary:"A practical checklist for checking claims before you share them.",body:["Start by identifying the exact claim. A headline may simplify or exaggerate what an article actually says.","Look for the original source: a report, public document, research paper, dataset, or direct statement. Check who published it and whether they have relevant expertise.","Compare the claim with multiple independent, reputable sources. Check the publication date and whether later information has changed the picture.","Be cautious with emotional language, cropped images, missing context, and claims that cannot be independently verified. If you are unsure, pause before sharing."]},
+ {id:2,category:"Science & Technology",title:"What is artificial intelligence?",summary:"A plain-language introduction to computer systems that perform tasks associated with human intelligence.",body:["Artificial intelligence (AI) is a broad term for computer systems designed to perform tasks such as recognizing patterns, understanding language, making predictions, or generating content.","Different AI systems work in different ways. Some follow rules; others learn statistical patterns from examples during training.","AI tools can be useful, but they can also make mistakes, reflect biases in their data, or produce convincing-sounding information that is not true. Important claims should be checked against reliable sources."]},
+ {id:3,category:"Education",title:"A simple guide to critical thinking",summary:"Learn to ask better questions, test assumptions, and weigh evidence.",body:["Critical thinking means examining information carefully rather than accepting the first explanation you encounter.","Ask: What is being claimed? What evidence supports it? Are there other explanations? What information might be missing?","Separate facts from interpretations and opinions. Consider the quality of the evidence, not just how confidently someone presents it.","Good critical thinking does not mean rejecting everything. It means being willing to update your view when stronger evidence appears."]},
+ {id:4,category:"Nature & Environment",title:"Why biodiversity matters",summary:"An introduction to the variety of life and why healthy ecosystems matter.",body:["Biodiversity describes the variety of life, including different species, genetic differences within species, and ecosystems.","Living things interact in complex ways. These relationships can support processes such as pollination, soil formation, nutrient cycling, and clean water.","Habitat loss, pollution, invasive species, overexploitation, and climate change can put biodiversity under pressure. Conservation efforts aim to protect habitats and help ecosystems remain resilient."]},
+ {id:5,category:"World & Society",title:"How to understand a current event",summary:"A repeatable way to build context around a developing story.",body:["Begin with the basic facts: what happened, where, who is involved, and when the information was reported. In a developing story, some details may still be uncertain.","Seek primary information where possible, such as official statements, court records, public data, or direct documents. Then compare careful reporting from independent news organizations.","Distinguish confirmed facts from allegations, analysis, and predictions. Note what is not yet known, and revisit the story as credible new information becomes available."]},
+ {id:6,category:"People & Culture",title:"Why cultural context matters",summary:"How history, language, and local experience shape the meaning of events.",body:["Culture includes shared practices, values, stories, arts, language, and ways communities make meaning.","The same event or custom can be understood differently depending on a community's history and circumstances. Context helps avoid oversimplified explanations.","When learning about a group, look for varied voices within that community. No single person or source can represent everyone's experience."]}
+];
+const grid=document.getElementById("articleGrid"), search=document.getElementById("searchInput"), reader=document.getElementById("reader");
+let activeFilter="All";
+function render(){
+ const term=search.value.trim().toLowerCase();
+ const visible=articles.filter(a=>(activeFilter==="All"||a.category===activeFilter)&&[a.title,a.summary,a.category].join(" ").toLowerCase().includes(term));
+ grid.innerHTML="";
+ if(!visible.length){grid.innerHTML='<p class="empty">No matching articles. Try another search or topic.</p>';return;}
+ visible.forEach(a=>{const card=document.createElement("article");card.className="card";card.innerHTML=`<div class="tag">${a.category}</div><h3>${a.title}</h3><p>${a.summary}</p><button type="button">Read article →</button>`;card.querySelector("button").addEventListener("click",()=>openArticle(a));grid.appendChild(card);});
+}
+function openArticle(a){
+ document.getElementById("readerCategory").textContent=a.category;
+ document.getElementById("readerTitle").textContent=a.title;
+ document.getElementById("readerMeta").textContent="Open Knowledge · Introductory guide";
+ const body=document.getElementById("readerBody");body.innerHTML="";
+ a.body.forEach(line=>{const p=document.createElement("p");p.textContent=line;body.appendChild(p);});
+ reader.classList.add("open");reader.focus();reader.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("backButton").addEventListener("click",()=>{reader.classList.remove("open");document.getElementById("articles").scrollIntoView({behavior:"smooth"});});
+search.addEventListener("input",render);
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render();}));
+document.querySelectorAll("[data-topic]").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.topic;document.querySelectorAll(".filter").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.filter===activeFilter)));document.getElementById("articles").scrollIntoView({behavior:"smooth"});render();}));
+document.getElementById("year").textContent=new Date().getFullYear();
+render();
+</script>
+</body></html>
